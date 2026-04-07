@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNAPdDRUG | Strict Medicinal Monitoring</title>
+    <link rel="stylesheet" href="index.css">
+    <meta name="theme-color" content="#0081C9">
+</head>
+<body>
+
+    <!-- Landing Page Section -->
+    <section id="landing">
+        <div class="hero-img-container">
+            <!-- The generated pill image -->
+            <img src="hero.png" alt="Pill on Palm - Medicinal Verification" id="hero-img">
+        </div>
+        <div class="title-reveal">
+            <h1 class="app-logo">SNAP<span>d</span>DRUG</h1>
+        </div>
+        <p class="subtitle">Uncompromising Adherence</p>
+        <button class="btn-start" id="start-app">Enter Secure Portal</button>
+    </section>
+
+    <!-- Main Dashboard Section -->
+    <main id="main-app">
+        <header class="header">
+            <div>
+                <h1 style="font-size: 1.5rem; color: var(--primary);">SNAP<span>d</span>DRUG</h1>
+                <p id="current-time" style="font-weight: 700; font-size: 1.1rem;"></p>
+            </div>
+            <div id="status-indicator">
+                <span style="color: var(--text-secondary);">System Status:</span>
+                <span style="color: var(--primary); font-weight: 700;">ACTIVE</span>
+            </div>
+        </header>
+
+        <!-- New Medication Input Card -->
+        <section class="card glass">
+            <h2>Schedule New Adherence</h2>
+            <form id="med-form">
+                <div class="input-group">
+                    <label for="drug-name">Medication Name</label>
+                    <input type="text" id="drug-name" placeholder="e.g. Lisinopril 20mg" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="input-group">
+                        <label for="drug-time">Prescription Time</label>
+                        <input type="time" id="drug-time" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="drug-dosage">Dosage Type</label>
+                        <input type="text" id="drug-dosage" placeholder="e.g. 1 Tablet" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-start" style="width: 100%; margin-top: 1rem;">Lock In Schedule</button>
+            </form>
+        </section>
+
+        <!-- Active Schedules List -->
+        <section class="card">
+            <h2>Active Adherence Guards</h2>
+            <div id="med-list">
+                <!-- Drug items will appear here -->
+                <p style="text-align: center; color: var(--text-secondary); padding: 2rem;">No schedules locked. Add your first medication to begin monitoring.</p>
+            </div>
+        </section>
+
+        <!-- Adherence History -->
+        <section class="card">
+            <h2>Verification Logs</h2>
+            <div id="log-list">
+                <!-- Taken history -->
+            </div>
+        </section>
+    </main>
+
+    <!-- High-Priority Alarm Overlay -->
+    <div id="alarm-overlay" class="alarm-pulsing">
+        <h1 style="font-size: 3rem; margin-bottom: 0.5rem;">ALARM: TIME TO SNAP</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Verification Required to Dismiss Audio</p>
+        
+        <div id="camera-container">
+            <video id="webcam" autoplay playsinline></video>
+        </div>
+        
+        <div id="alarm-details" style="margin-bottom: 2rem;">
+            <h2 id="alarm-med-name" style="text-transform: uppercase; font-size: 2rem;">Lisinopril 20mg</h2>
+            <p id="alarm-med-dosage" style="font-size: 1.1rem; opacity: 0.9;">1 Tablet</p>
+        </div>
+
+        <button id="capture-verification" class="btn-start" style="background: white; color: var(--error); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            SNAP PILL ON PALM
+        </button>
+    </div>
+
+    <!-- Alarm Audio (Hidden) -->
+    <audio id="alarm-audio" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_c8c8a1b2b8.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
